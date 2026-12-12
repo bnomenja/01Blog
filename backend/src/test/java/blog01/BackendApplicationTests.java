@@ -1,10 +1,10 @@
-package com.blog01;
+package blog01;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Blog01ApplicationTests {
+class BackendApplicationTests {
 
 	@Test
 	void contextLoads() {
