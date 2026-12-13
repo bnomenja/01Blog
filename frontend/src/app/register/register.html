@@ -1,0 +1,33 @@
+
+<form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <label>
+        username:
+        <input type="text" name="username" formControlName="username">
+    </label>
+
+    <label>
+        email:
+        <input type="email" name="email" formControlName="email">
+    </label>
+
+    <label>
+        password:
+        <input type="password" name="password" formControlName="password">
+    </label>
+    
+    <label>
+
+        @if (preview(); as url){
+            <img [src]="url" alt="preview" width="150">
+        }
+
+        avatar:
+        <input type="file" accept="image/*" (change)="onFileSelected($event)">
+    </label>
+
+    @if (message()){
+        <p>{{message()}}</p>
+    }
+
+    <button type="submit">submit</button>
+</form>
