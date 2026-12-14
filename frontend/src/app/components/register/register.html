@@ -1,33 +1,50 @@
-
 <form class="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <header class="form-header">
+        <h1>Create an account</h1>
+        <p>Join the blog and share your stories.</p>
+    </header>
+
     <label>
-        username:
-        <input type="text" name="username" formControlName="username">
+        Username
+        <input type="text" name="username" formControlName="username" placeholder="IlovePoatoes70">
     </label>
 
     <label>
-        email:
-        <input type="email" name="email" formControlName="email">
+        Email address
+        <input type="email" name="email" formControlName="email" placeholder="name@example.com">
     </label>
 
-    <label>
-        password:
-        <input type="password" name="password" formControlName="password">
-    </label>
-    
-    <label>
+    <div class="field">
+        <label for="password">Password</label>
+        <div class="input-row">
+            <button type="button" class="icon-btn" (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">
+                <mat-icon aria-hidden="true">{{ showPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" name="password"
+                formControlName="password" placeholder="Choose a password">
+        </div>
+    </div>
 
+    <div class="field">
+        <label for="avatar">Profile picture (optionnal)</label>
         @if (preview(); as url){
-            <img [src]="url" alt="preview" width="150">
+            <img class="avatar-preview" [src]="url" alt="Avatar preview">
         }
-
-        avatar:
-        <input type="file" accept="image/*" (change)="onFileSelected($event)">
-    </label>
+        <div class="input-row">
+            <button type="button" class="icon-btn" (click)="removeAvatar(fileInput)"
+                [disabled]="!preview()" aria-label="Remove picture">
+                <mat-icon aria-hidden="true">delete</mat-icon>
+            </button>
+            <input #fileInput id="avatar" type="file" accept="image/*" (change)="onFileSelected($event)">
+        </div>
+    </div>
 
     @if (message()){
-        <p>{{message()}}</p>
+        <p class="form-message">{{message()}}</p>
     }
 
-    <button type="submit">submit</button>
+    <button type="submit">Create my account</button>
+
+    <p class="form-switch">Already have an account? <a routerLink="/login">Log in</a></p>
 </form>

@@ -1,9 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../service/auth';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink,MatIconModule],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -18,6 +20,8 @@ export class Register {
   avatar : File | undefined;
   preview = signal<string|undefined>(undefined);
 
+  showPassword = signal(false);
+
   registerForm = this.fb.group({
     username : ['', Validators.required],
     email : ['', [Validators.required, Validators.email]],
@@ -28,8 +32,26 @@ export class Register {
   onFileSelected(event: Event){
     const input = event.target as HTMLInputElement;
     this.avatar = input.files?.[0];
+    this.revokePreview();
 
     this.preview.set(this.avatar ? URL.createObjectURL(this.avatar) : undefined)
+  }
+
+
+  removeAvatar(input: HTMLInputElement){
+    this.revokePreview();
+    this.avatar = undefined;
+    this.preview.set(undefined);
+    input.value = '';
+  }
+
+  togglePassword(){
+    this.showPassword.update(visible => !visible);
+  }
+
+  private revokePreview(){
+    const url = this.preview();
+    if (url) URL.revokeObjectURL(url);
   }
 
 

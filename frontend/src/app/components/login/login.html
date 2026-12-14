@@ -1,17 +1,31 @@
 <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-    <label for="email">
-        email:
-        <input type="email" name="email" formControlName="email">
+    <header class="form-header">
+        <h1>Welcome back</h1>
+        <p>Log in to continue to the blog.</p>
+    </header>
+
+    <label>
+        Email address
+        <input type="email" name="email" formControlName="email" placeholder="name@example.com">
     </label>
 
-    <label for="password">
-        password:
-        <input type="password" formControlName="password">
-    </label>
+    <div class="field">
+        <label for="password">Password</label>
+        <div class="input-row">
+            <button type="button" class="icon-btn" (click)="togglePassword()"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'">
+                <mat-icon aria-hidden="true">{{ showPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" name="password"
+                formControlName="password" placeholder="Your password">
+        </div>
+    </div>
 
     @if (message()){
-        <p>{{message()}}</p>
+        <p class="form-message">{{message()}}</p>
     }
 
-    <button type="submit">submit</button>
+    <button type="submit">Log in</button>
+
+    <p class="form-switch">No account yet? <a routerLink="/register">Create one</a></p>
 </form>

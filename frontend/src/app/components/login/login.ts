@@ -1,10 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { AuthService } from '../../service/auth';
-import { error } from 'console';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink, MatIconModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -17,11 +18,17 @@ export class Login {
   password = signal('');
   message = signal('');
 
+  showPassword = signal(false);
+
   loginForm = this.fb.group({
    "email" : ['', [Validators.required, Validators.email]],
     "password" : ['', Validators.required]
   })
   
+  togglePassword(){
+    this.showPassword.update(visible => !visible);
+  }
+
   onSubmit(){
     if (this.loginForm.invalid){
       this.message.set('something is wrong');
