@@ -6,7 +6,7 @@ export interface User{
     id : number,
     username: string,
     role : string,
-    avatarUrl: string,
+    avatar: string,
     createdAt : string
 }
 
@@ -27,6 +27,6 @@ export class AuthService {
     }
 
     getMe() : Observable<User>{
-        return this.http.get<User>("/uploads/")
+        return this.http.get<User>("/api/auth/me");
     }
 }

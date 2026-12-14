@@ -21,14 +21,7 @@ export class Login {
    "email" : ['', [Validators.required, Validators.email]],
     "password" : ['', Validators.required]
   })
-
-  onClick(){
-    this.auth.getMe().subscribe({
-      next: (u) => console.log(u),
-      error: () => console.log("u're not loged in")
-    })
-  }
-
+  
   onSubmit(){
     if (this.loginForm.invalid){
       this.message.set('something is wrong');
