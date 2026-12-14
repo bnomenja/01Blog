@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { AuthService } from '../service/auth';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../service/auth';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -42,17 +42,17 @@ export class Register {
     const {username, email, password} = this.registerForm.getRawValue();
     const data = new FormData();
 
-    data.append('username', username);
-    data.append('email', email);
-    data.append('password', password);
+    data.append('username', username.trim());
+    data.append('email', email.trim());
+    data.append('password', password.trim());
 
     if (this.avatar){
       data.append('avatar', this.avatar);
     }
 
     this.auth.register(data).subscribe({
-      next : (user) => this.message.set(`${user.username} saved successfuly`),
-      error : (err) => this.message.set(err.error.messge),
+      next : () => this.message.set('saved successfuly'),
+      error : () => this.message.set('failed to register'),
     })
 
   }

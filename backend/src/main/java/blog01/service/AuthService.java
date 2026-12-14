@@ -9,7 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import blog01.dto.RegisterRequest;
-import blog01.dto.UserResponse;
+import blog01.dto.UserDTO;
 import blog01.entity.User;
 import blog01.repository.UserRepository;
 
@@ -26,7 +26,7 @@ public class AuthService {
         this.fileStorageService = fileStorageService;
     }
 
-    public UserResponse register(RegisterRequest request) throws IOException{
+    public void register(RegisterRequest request) throws IOException{
         String email = request.email();
         String userName = request.username();
 
@@ -48,7 +48,8 @@ public class AuthService {
         }
 
         try{
-            return UserResponse.from(userRepository.save(user));
+            userRepository.save(user);
+            return;
         }catch(RuntimeException e){
             if (fileName != null) {
                 fileStorageService.delete(fileName);
@@ -56,5 +57,13 @@ public class AuthService {
 
             throw e;
         }
+    }
+
+    public UserDTO getById(Long id){
+        User user = userRepository.findById(id).orElseThrow(
+            ()-> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "user not found")
+        );
+
+        return UserDTO.from(user);
     }
 }

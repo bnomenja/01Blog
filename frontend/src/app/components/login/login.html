@@ -1,0 +1,19 @@
+<form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="email">
+        email:
+        <input type="email" name="email" formControlName="email">
+    </label>
+
+    <label for="password">
+        password:
+        <input type="password" formControlName="password">
+    </label>
+
+    @if (message()){
+        <p>{{message()}}</p>
+    }
+
+    <button type="submit">submit</button>
+</form>
+
+<button type="button" (click)="onClick()">fetch me</button>

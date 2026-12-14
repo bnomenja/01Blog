@@ -1,11 +1,12 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+import { Observable } from 'rxjs';
 
-export interface UserResponse{
+export interface User{
     id : number,
     username: string,
     role : string,
-    avatar: string,
+    avatarUrl: string,
     createdAt : string
 }
 
@@ -14,6 +15,18 @@ export class AuthService {
     private http = inject(HttpClient)
 
     register(request : FormData){
-        return this.http.post<UserResponse>("/api/auth/register",request);
+        return this.http.post("/api/auth/register",request);
+    }
+
+    login(email : string, password: string){
+        const body = new HttpParams()
+        .set('email', email)
+        .set('password', password)
+
+        return this.http.post("api/auth/login", body);
+    }
+
+    getMe() : Observable<User>{
+        return this.http.get<User>("/uploads/")
     }
 }
