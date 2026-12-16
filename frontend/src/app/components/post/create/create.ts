@@ -3,9 +3,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Post, PostService } from '../../../service/post';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatIconModule],
   selector: 'app-create',
   styleUrl: './create.css',
   templateUrl: './create.html',
