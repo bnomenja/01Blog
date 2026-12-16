@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../service/auth';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink,MatIconModule],
@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
 export class Register {
   private auth = inject(AuthService);
   private fb = inject(NonNullableFormBuilder);
+  private router = inject(Router);
 
   message = signal('');
   
@@ -73,7 +74,7 @@ export class Register {
     }
 
     this.auth.register(data).subscribe({
-      next : () => this.message.set('saved successfuly'),
+      next : () => this.router.navigate(['/login']),
       error : () => this.message.set('failed to register'),
     })
 

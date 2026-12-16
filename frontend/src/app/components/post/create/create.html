@@ -1,0 +1,40 @@
+<form (submit)="$event.preventDefault(); onSubmit()">
+    <header>
+        <h1>Anything update in your life?</h1>
+        <p>share it with your followers.</p>
+    </header>
+
+    <label for="description">
+        description
+        <textarea name="description" id="description"
+        [value]="description()"
+        (input)="onDescriptionChange($event)"></textarea>
+    </label>
+
+    <div>
+        <label for="media">add a media (optional)</label>
+
+        @if (preview(); as url){
+            @if (isvideo()){
+                <video [src]="url" controls width="300"></video>
+            }@else{
+                <img [src]="url" alt="preview" width="300">
+            }
+        }
+
+        <div>
+            @if (preview()) {
+                <button type="button" (click)="onRemoveFile()">remove</button>
+            }
+            <input #fileInput id="media" type="file" accept="image/*,video/*" 
+        (change)="onFileSelected($event)">
+        </div>
+    </div>
+
+    @if (message()){
+        <p>{{ message() }}</p>
+    }
+
+    <button type="submit">publish post</button>
+
+</form>

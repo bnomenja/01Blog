@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../service/auth';
 import { MatIconModule } from '@angular/material/icon';
+import { HttpErrorResponse, HttpStatusCode} from '@angular/common/http';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, MatIconModule],
@@ -13,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 export class Login {
   private auth = inject(AuthService);
   private fb = inject(NonNullableFormBuilder);
+  private router = inject(Router);
   
   email = signal('');
   password = signal('');
@@ -38,8 +40,12 @@ export class Login {
     const {email, password} = this.loginForm.getRawValue();
 
     this.auth.login(email, password).subscribe({
-      next: () => this.message.set('logged in succesfuly'),
-      error: (err) => {if (err.status == 401) this.message.set("invalid credentials")}
+      next: () => this.router.navigate(["/feed"]),
+      error: (err : HttpErrorResponse) => {
+          if (err.status === HttpStatusCode.Unauthorized){
+            this.message.set("invalid credentials")
+          }
+        }
     })
   }
 }

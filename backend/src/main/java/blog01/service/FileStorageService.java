@@ -21,7 +21,8 @@ public class FileStorageService {
     Map<String, String> validTypes = Map.of(
             "image/jpeg", ".jpg",
             "image/png", ".png",
-            "video/mp4", ".mp4"
+            "video/mp4", ".mp4",
+            "video/webm", ".webm"
     );
 
     public FileStorageService(@Value("${app.upload-dir}") String directory){

@@ -1,0 +1,34 @@
+package blog01.controller;
+
+import java.io.IOException;
+
+import org.springframework.http.MediaType;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import blog01.dto.PostCreationRequest;
+import blog01.dto.PostDTO;
+import blog01.security.UserInfo;
+import blog01.service.PostService;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/post")
+public class PostController {
+    private final PostService postService;
+
+    public  PostController(PostService postService){
+        this.postService = postService;
+    }
+
+    @PostMapping(value = "/create", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public PostDTO createPost(
+        @Valid @ModelAttribute PostCreationRequest request,
+        @AuthenticationPrincipal UserInfo user
+    ) throws IOException{
+        return postService.create(request, user);
+    }
+}

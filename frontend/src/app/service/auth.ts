@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+import { inject, Service, signal } from '@angular/core';
+import { catchError, Observable, of, tap } from 'rxjs';
 
 export interface User{
     id : number,
@@ -13,6 +13,7 @@ export interface User{
 @Service()
 export class AuthService {
     private http = inject(HttpClient)
+    currentUser = signal<User | null>(null);
 
     register(request : FormData){
         return this.http.post("/api/auth/register",request);
@@ -29,4 +30,5 @@ export class AuthService {
     getMe() : Observable<User>{
         return this.http.get<User>("/api/auth/me");
     }
+
 }
