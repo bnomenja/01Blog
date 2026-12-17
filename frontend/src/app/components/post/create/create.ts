@@ -20,6 +20,7 @@ export class Create {
   message = signal('');
 
   postCreated = output<Post>();
+  canceled = output<void>();
   
   preview = signal<string|null>(null);
   isvideo = signal(false)
@@ -82,5 +83,9 @@ export class Create {
         }
       }
     })
+  }
+
+  ngOnDestroy() {
+    this.revokPreview();
   }
 }

@@ -1,7 +1,11 @@
 package blog01.service;
 
 import java.io.IOException;
+import java.time.Instant;
+import java.util.List;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -13,6 +17,7 @@ import blog01.entity.User;
 import blog01.repository.PostRepository;
 import blog01.repository.UserRepository;
 import blog01.security.UserInfo;
+import jakarta.transaction.Transactional;
 
 @Service
 public class PostService {
@@ -57,5 +62,16 @@ public class PostService {
 
             throw e;
         }
-    }    
+    }
+
+    @Transactional
+    public List<PostDTO> getFeed(Instant lastTime,Long lastId){
+        Pageable limit = PageRequest.of(0, 10);
+
+        List<Post> posts = (lastTime == null || lastId == null) ? 
+            postRepository.findLatestPosts(limit):
+            postRepository.findPostsAfter(lastTime, lastId, limit);
+
+        return posts.stream().map(PostDTO::from).toList();
+    }
 }

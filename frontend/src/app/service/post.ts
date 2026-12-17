@@ -1,15 +1,15 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { User } from './auth';
 
-export type Mediakind = 'IMAGE' | 'VDEO';
+export type MediaKind = 'IMAGE' | 'VIDEO';
 
 export interface Post{
     id: number,
     owner : User,
     description: string,
     mediaUrl: string,
-    mediakind : Mediakind,
+    mediaKind : MediaKind,
     createdAt: string,
 }
 
@@ -21,8 +21,14 @@ export class PostService {
         return this.http.post<Post>("/api/post/create", data);
     }
 
-    getFirstPosts(){
-        return this.http.get<Post[]>("/api/post");
-    }
+    getPost(last? : Post){
+        let params = new HttpParams;
+        
+        if (last){
+            params = params.set('lastId', last.id)
+            .set('lastTime', last.createdAt);
+        }
 
+        return this.http.get<Post[]>("/api/post", {params});
+    }
 }

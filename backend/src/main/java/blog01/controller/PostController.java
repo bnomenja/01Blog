@@ -1,12 +1,16 @@
 package blog01.controller;
 
 import java.io.IOException;
+import java.time.Instant;
+import java.util.List;
 
 import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import blog01.dto.PostCreationRequest;
@@ -30,5 +34,13 @@ public class PostController {
         @AuthenticationPrincipal UserInfo user
     ) throws IOException{
         return postService.create(request, user);
+    }
+
+    @GetMapping
+    public List<PostDTO> getFeed(
+        @RequestParam(required = false) Instant lastTime,
+        @RequestParam(required = false) Long lastId
+    ){
+        return this.postService.getFeed(lastTime, lastId);
     }
 }

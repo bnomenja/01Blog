@@ -40,6 +40,7 @@ public class SecurityConfig {
             )))
         .logout(logout -> logout
             .logoutUrl("/api/auth/logout")
+            .deleteCookies("JSESSIONID")
             .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler()))
         .exceptionHandling(exp -> exp.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
         .build();

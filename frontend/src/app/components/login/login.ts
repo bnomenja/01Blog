@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../service/auth';
 import { MatIconModule } from '@angular/material/icon';
 import { HttpErrorResponse, HttpStatusCode} from '@angular/common/http';
+import { error } from 'console';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink, MatIconModule],
@@ -47,5 +48,9 @@ export class Login {
           }
         }
     })
+  }
+
+  ngOnInit(){
+    this.auth.getMe().subscribe({error :() =>{}})
   }
 }

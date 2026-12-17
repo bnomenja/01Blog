@@ -1,1 +1,32 @@
-<p>feed works!</p>
+<app-navbar (reload)="reload()"/>
+
+<main class="feed">
+  <section class="card composer">
+  <img class="avatar" alt="pfp"
+     [src]="currentUser()?.avatarUrl ? '/uploads/' + currentUser()?.avatarUrl : '/defaultpfp.avif'"
+     (error)="$any($event.target).src = '/defaultpfp.avif'">
+
+  <button type="button" class="composer-button" (click)="showCreate.set(true)">
+    Something on your mind {{currentUser()?.username}}?
+  </button>
+  </section>
+
+  @if (showCreate()){
+    <app-create 
+    (postCreated)="addPost($event)"
+    (canceled)="showCreate.set(false)"/>
+  }
+
+  <section class="posts">
+    @for (post of posts(); track post.id){
+        <app-post-card [post]="post"/>
+    }@empty {
+        <p class="empty">No posts yet.</p>
+    }
+  </section>
+
+  @if(hasMore()){
+    <button type="button" class="composer-button" (click)="loadPost()">load More</button>
+  }
+
+</main>

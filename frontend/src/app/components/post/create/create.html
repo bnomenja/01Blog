@@ -37,4 +37,10 @@
     }
 
     <button class="submit-btn" type="submit">Publish post</button>
+    <button class="icon-btn close-btn"
+        (click)="canceled.emit()" 
+        aria-label="cancel"
+        type="button">
+        <mat-icon aria-hidden="true">cancel</mat-icon>
+    </button>
 </form>

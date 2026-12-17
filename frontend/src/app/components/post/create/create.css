@@ -12,8 +12,8 @@
     font-family: Georgia, 'Times New Roman', serif;
     color: #49372b;
     background: rgba(35, 27, 21, 0.55);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(1px);
+    backdrop-filter: blur(1px);
 }
 
 .form {
@@ -130,6 +130,19 @@ video.media-preview { background: #2b211a; }
     outline: 2px solid #89603d;
     outline-offset: 2px;
 }
+
+.form { position: relative; }
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.form-header { padding-inline: 32px; }
 
 .form-message {
     margin: 0;

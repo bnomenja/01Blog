@@ -77,6 +77,9 @@ export class Register {
       next : () => this.router.navigate(['/login']),
       error : () => this.message.set('failed to register'),
     })
+  }
 
+  ngOnInit(){
+    this.auth.getMe().subscribe({error :() =>{}})
   }
 }

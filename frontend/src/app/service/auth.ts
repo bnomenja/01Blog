@@ -6,7 +6,7 @@ export interface User{
     id : number,
     username: string,
     role : string,
-    avatar: string,
+    avatarUrl: string,
     createdAt : string
 }
 
@@ -27,8 +27,20 @@ export class AuthService {
         return this.http.post("api/auth/login", body);
     }
 
-    getMe() : Observable<User>{
-        return this.http.get<User>("/api/auth/me");
+    logout(){
+        return this.http.post('/api/auth/logout', {}).pipe(
+            tap(()=>this.currentUser.set(null)),
+        )
+    }
+
+    getMe() : Observable<User|null>{
+        return this.http.get<User>("/api/auth/me").pipe(
+            tap(u => this.currentUser.set(u)),
+            catchError(() => {
+                this.currentUser.set(null);
+                return of(null);
+            })
+        );
     }
 
 }

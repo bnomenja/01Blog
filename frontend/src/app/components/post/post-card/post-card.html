@@ -1,0 +1,33 @@
+
+<article class="card post">
+  <header class="post-header">
+        <img alt="pfp" class="avatar"
+        [src]="post().owner.avatarUrl ? 'uploads/' + post().owner.avatarUrl : 'defaultpfp.avif'"
+        (error)="$any($event.target).src = '/defaultpfp.avif'">
+        <div>
+            <h2 class="post-author">{{post().owner.username}}</h2>
+            <time class="post-date" [attr.datetime]="post().createdAt">
+                {{post().createdAt | date : 'mediumDate'}}</time>
+        </div>
+    </header>
+
+    <p>{{post().description}}</p>
+
+    @if (post().mediaUrl; as url){
+        @if (post().mediaKind === 'IMAGE'){
+            <img class="post-media"  [src]="'uploads/' + url" alt="pfp" width="250">   
+        }@else {
+            <video class="post-media" [src]="'uploads/'+ url" width="250" controls></video>
+        }
+    }
+
+    <footer class="post-actions">
+      <button type="button" class="action like" aria-label="like">
+        <mat-icon>favorite_border</mat-icon>
+      </button>
+      <button type="button" class="action" aria-label="comment">
+        <mat-icon>chat_bubble_outline</mat-icon>
+      </button>
+    </footer>
+
+</article>
