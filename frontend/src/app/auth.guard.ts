@@ -7,8 +7,6 @@ export const AuthGuard: CanActivateFn = () =>{
     const auth = inject(AuthService);
     const router = inject(Router);
 
-    return auth.getMe().pipe(
-        map(() => true),
-        catchError(()=> of(router.parseUrl("/login")))
-    )
+    return auth.getMe().pipe(map(user => user ? true : router.parseUrl('/login'))
+    );
 }

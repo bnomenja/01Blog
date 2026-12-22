@@ -1,0 +1,16 @@
+<app-navbar (reload)="router.navigate(['/feed'])"/>
+
+<main class="users">
+  <section>
+    @for (user of users(); track user.id) {
+      <app-user-card [user]="user" (changedFollow)="updateUsers(user)"/>
+    } @empty {
+      <p>Enjoy your loneliness for now.</p>
+    }
+
+    @if (hasMore()){
+      <button type="button" (click)="loadUsers()">load More</button>
+    }
+
+  </section>
+</main>

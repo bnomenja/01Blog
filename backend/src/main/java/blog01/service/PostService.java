@@ -21,9 +21,9 @@ import jakarta.transaction.Transactional;
 
 @Service
 public class PostService {
-    private FileStorageService fileStorageService;
-    private UserRepository userRepository;
-    private PostRepository postRepository;
+    private final FileStorageService fileStorageService;
+    private final UserRepository userRepository;
+    private final PostRepository postRepository;
 
     public PostService(
         FileStorageService fileStorageService,

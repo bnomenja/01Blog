@@ -1,0 +1,48 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #f1e8da;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #49372b;
+}
+
+.users {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+}
+
+.users section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.users p {
+    margin: 0;
+    padding: 2rem 1rem;
+    border: 1px dashed #c9b49b;
+    border-radius: 18px;
+    color: #755f4d;
+    text-align: center;
+}
+
+.users section > button {
+    padding: 0.8rem 1.1rem;
+    border: 1px solid #d8c7b2;
+    border-radius: 999px;
+    background: #fffdf8;
+    color: #755f4d;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.users section > button:hover {
+    border-color: #a87848;
+    box-shadow: 0 0 0 3px rgba(168, 120, 72, 0.15);
+}
+
+.users section > button:focus-visible { outline: 2px solid #89603d; outline-offset: 2px; }

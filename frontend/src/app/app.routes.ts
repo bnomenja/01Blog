@@ -3,10 +3,12 @@ import { Register } from './components/register/register';
 import { Login } from './components/login/login';
 import { AuthGuard } from './auth.guard';
 import { Feed } from './components/post/feed/feed';
+import { Users } from './components/users/users';
 
 export const routes: Routes = [
     {path : "", redirectTo: "/feed", pathMatch: 'full'},
     {path :"register", component : Register},
     {path : "login", component : Login},
-    {path: "feed", component: Feed, canActivate: [AuthGuard]}
+    {path: "feed", component: Feed, canActivate: [AuthGuard]},
+    {path: "users", component: Users, canActivate: [AuthGuard]}
 ];

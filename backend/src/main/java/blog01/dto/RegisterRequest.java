@@ -10,7 +10,7 @@ import jakarta.validation.constraints.Size;
 public record RegisterRequest(
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid email address")
-    @Size(max = 254, message = "Email is too Long")
+    @Size(max = 100, message = "Email is too Long")
     String email,
 
     @NotBlank(message = "Username is required")
