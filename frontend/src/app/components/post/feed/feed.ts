@@ -38,7 +38,7 @@ export class Feed {
     this.postService.getPost(last).subscribe({
       next: (newPosts) => {
         this.posts.update(allPosts => [...allPosts, ...newPosts]);  
-        if(newPosts.length < 10) this.hasMore.set(false);
+        this.hasMore.set(newPosts.length == 10);
       },
 
       error: (err : HttpErrorResponse) => {

@@ -2,7 +2,9 @@
   <a class="logo" routerLink="/feed" (click)="reload.emit()">01Blog</a>
   <nav class="topbar-nav">
     <a routerLink="/feed">Feed</a>
-    <a routerLink="/users/me">My page</a>
+    @if (currentUser(); as user) {
+      <a [routerLink]="['/profile', user.username]">My page</a>
+    }
     <a routerLink="/users">Friends</a>
     <a routerLink="/notifications">Notifications</a>
 

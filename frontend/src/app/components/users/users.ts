@@ -29,7 +29,7 @@ export class Users {
     this.userService.getUsers(last).subscribe({
       next: (newUsers) => {
         this.users.update(allUsers => [...allUsers, ...newUsers]);
-        if (newUsers.length < 10) this.hasMore.set(false);
+        this.hasMore.set(newUsers.length == 10);
       },
       error: (err) => console.error(err),
     });

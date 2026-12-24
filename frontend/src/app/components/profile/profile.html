@@ -1,0 +1,45 @@
+<app-navbar (reload)="router.navigate(['/feed'])"/>
+
+<main class="profile">
+  <section class="card header">
+    @if (profile(); as p){
+        <img class="avatar"
+        [src]="p.avatarUrl ? '/uploads/' + p.avatarUrl : '/defaultpfp.avif'"
+         alt="pfp">
+        <h2 class="username">{{ p.username }}</h2>
+        <div class="stats">
+          <p>{{ p.followerCount }} followers</p>
+          <p>{{ p.followedCount }} following</p>
+        </div>
+
+        @if(p.id !== currentUser()?.id){
+          <button type="button" class="button follow" (click)="changeFollow()">
+            {{p.followed ? 'unfollow' : 'follow'}}
+          </button>
+        }
+    }@else{
+        <img class="avatar" src="/defaultpfp.avif" alt="pfp">
+        <h2 class="username">Unknown</h2>
+
+        <div class="stats">
+        <p>following: 0</p>
+        <p>follower: 0</p>
+        </div>
+
+    }
+  </section>
+
+  <section class="posts">
+    @for (post of myPosts(); track post.id){
+      <app-post-card [post]="post"/>
+    } @empty {
+      <p class="empty">Nothing posted for now.</p>
+    }
+  </section>
+
+  @if (hasMore() && myPosts().length > 0){
+    <button type="button" (click)="loadPosts()" class="button">
+      Load more
+    </button>
+  }
+</main>

@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #f1e8da;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #49372b;
+}
+
+.profile {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card {
+  border: 1px solid #e4d5c2;
+  border-radius: 18px;
+  padding: 1.5rem 1.25rem;
+  background: #faf6ed;
+  box-shadow: 0 8px 24px rgba(24, 17, 12, 0.08);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border: 3px solid #e4d5c2;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.username {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  color: #755f4d;
+}
+
+.stats p {
+  margin: 0;
+}
+
+.button {
+  align-self: center;
+  padding: 0.7rem 2rem;
+  border: 1px solid #d8c7b2;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #755f4d;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.button:hover {
+  border-color: #a87848;
+  box-shadow: 0 0 0 3px rgba(168, 120, 72, 0.15);
+}
+
+.button:focus-visible {
+  outline: 2px solid #89603d;
+  outline-offset: 2px;
+}
+
+.follow {
+  background: #89603d;
+  border-color: #89603d;
+  color: #fffdf8;
+}
+
+.empty {
+  margin: 0;
+  padding: 2rem 1rem;
+  border: 1px dashed #c9b49b;
+  border-radius: 18px;
+  color: #755f4d;
+  text-align: center;
+}

@@ -1,5 +1,5 @@
 <div>
     <img [src]="user().avatarUrl ? 'uploads/' + user().avatarUrl : 'defaultpfp.avif' " alt="avatar">
-    <a routerLink="['profile/', user().username]">{{user().username}}</a>
+    <a [routerLink]="['/profile', user().username]">{{user().username}}</a>
     <button type="button" (click)="changeFollow()">{{user().followed ? 'unfollow' : 'follow'}}</button>
 </div>

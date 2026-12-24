@@ -31,4 +31,5 @@ export class PostService {
 
         return this.http.get<Post[]>("/api/post", {params});
     }
+    
 }
