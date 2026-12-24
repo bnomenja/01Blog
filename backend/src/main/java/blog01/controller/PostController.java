@@ -39,8 +39,9 @@ public class PostController {
     @GetMapping
     public List<PostDTO> getFeed(
         @RequestParam(required = false) Instant lastTime,
-        @RequestParam(required = false) Long lastId
+        @RequestParam(required = false) Long lastId,
+        @AuthenticationPrincipal UserInfo me
     ){
-        return this.postService.getFeed(lastTime, lastId);
+        return this.postService.getFeed(lastTime, lastId, me.getId());
     }
 }

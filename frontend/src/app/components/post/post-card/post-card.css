@@ -60,22 +60,24 @@
 
 .post-actions {
   display: flex;
-  justify-content: flex-start;
   align-items: center;
-  gap: 20px; 
+  gap: 12px;
 }
 
 .action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  gap: 6px;
+  min-width: 40px;
   height: 40px;
-  padding: 0;
+  padding: 0 10px;
   border: none;
-  border-radius: 50%;
+  border-radius: 20px;
   background: transparent;
   color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s, transform 0.1s;
 }
@@ -85,9 +87,13 @@
 }
 
 .action:active {
-  transform: scale(0.9);
+  transform: scale(0.95);
 }
 
 .action:focus-visible {
   outline: 2px solid currentColor;
+}
+
+.like.liked {
+  color: #b23a48;
 }

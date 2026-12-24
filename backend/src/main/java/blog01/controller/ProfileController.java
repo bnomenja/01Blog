@@ -3,7 +3,6 @@ package blog01.controller;
 import java.time.Instant;
 import java.util.List;
 
-import org.springframework.data.repository.query.Param;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

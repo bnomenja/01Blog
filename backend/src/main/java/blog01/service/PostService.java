@@ -11,6 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import blog01.dto.PostCreationRequest;
 import blog01.dto.PostDTO;
+import blog01.dto.UserDTO;
 import blog01.entity.MediaKind;
 import blog01.entity.Post;
 import blog01.entity.User;
@@ -54,7 +55,19 @@ public class PostService {
         }
 
         try {
-            return PostDTO.from(postRepository.save(post));
+            postRepository.save(post);
+
+            return new PostDTO(
+                post.getId(),
+                UserDTO.from(owner),
+                post.getDescription(),
+                post.getMediaUrl(),
+                post.getMediaKind(),
+                post.getCreatedAt(),
+                false,
+                0L,
+                0L
+            );
         }catch(RuntimeException e){
             if (fileName != null){
                 fileStorageService.delete(fileName);
@@ -65,13 +78,18 @@ public class PostService {
     }
 
     @Transactional
-    public List<PostDTO> getFeed(Instant lastTime,Long lastId){
+    public List<PostDTO> getFeed(
+        Instant lastTime,
+        Long lastId,
+        Long myUserId 
+    ){
         Pageable limit = PageRequest.of(0, 10);
+        User currentUser = userRepository.getReferenceById(myUserId);
 
-        List<Post> posts = (lastTime == null || lastId == null) ? 
-            postRepository.findLatestPosts(limit):
-            postRepository.findPostsAfter(lastTime, lastId, limit);
+        List<PostDTO> posts = (lastTime == null || lastId == null) ? 
+            postRepository.findLatestPosts(currentUser, limit):
+            postRepository.findPostsAfter(lastTime, lastId, currentUser, limit);
 
-        return posts.stream().map(PostDTO::from).toList();
+        return posts;
     }
 }

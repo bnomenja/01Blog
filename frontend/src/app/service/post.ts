@@ -11,6 +11,9 @@ export interface Post{
     mediaUrl: string,
     mediaKind : MediaKind,
     createdAt: string,
+    liked: boolean,
+    reactionsCount: number,
+    commentsCount : number
 }
 
 @Service()

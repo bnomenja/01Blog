@@ -47,17 +47,17 @@ public class ProfileService {
         Long lastId,
         String myUsername
     ){
-        userRepository.findByUsername(myUsername).orElseThrow(
+        User currentUser = userRepository.findByUsername(myUsername).orElseThrow(
            () -> new ResponseStatusException(HttpStatus.UNAUTHORIZED)
         );
 
         Pageable limit = PageRequest.of(0, 10);
         
-        List<Post> posts = (lastId == null || lastTime == null) ? 
-            postRepository.findLatestPostsOf(username, limit)  :
-            postRepository.findPostsAfterOf(lastTime, lastId, username, limit);
-
-        return posts.stream().map(PostDTO::from).toList();
+        List<PostDTO> posts = (lastId == null || lastTime == null) ? 
+            postRepository.findLatestPostsOf(username, currentUser, limit)  :
+            postRepository.findPostsAfterOf(lastTime, lastId, username, currentUser, limit);
+        
+        return posts;
     }
     
 }
