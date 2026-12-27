@@ -63,4 +63,8 @@ public class CommentService {
 
         return posts.stream().map(CommentDTO::from).toList();
     }
+
+    public long countComments(Long postId) {
+        return commentRepository.countByPostId(postId);
+    }
 }

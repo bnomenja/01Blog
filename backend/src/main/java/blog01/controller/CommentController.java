@@ -41,4 +41,9 @@ public class CommentController {
     ){
         return commentService.getComments(lastTime, lastId, postId, user.getId());
     }
+
+    @GetMapping("/count")
+    public long countComments(@RequestParam Long postId) {
+        return commentService.countComments(postId);
+    }
 }

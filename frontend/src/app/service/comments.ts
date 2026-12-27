@@ -31,4 +31,8 @@ export class CommentService {
 
         return this.http.get<Comment[]>('/api/comment', {params});
     }
+
+    getCommentsCount(postId: number) {
+      return this.http.get<number>('/api/comment/count', { params: { postId } });
+    }
 }

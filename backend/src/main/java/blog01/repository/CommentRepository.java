@@ -34,4 +34,6 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
         @Param("postId") Long postId,
         Pageable pageable
     );
+
+    long countByPostId(Long postId);
 }

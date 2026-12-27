@@ -4,6 +4,7 @@ import { DatePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { ReactionService } from '../../../service/reaction';
 import { Feed } from '../../comments/feed/feed';
+import { CommentService } from '../../../service/comments';
 
 @Component({
   imports: [DatePipe, MatIcon, Feed],
@@ -13,18 +14,25 @@ import { Feed } from '../../comments/feed/feed';
 })
 export class PostCard {
   post = model.required<Post>();
-  reactionService = inject(ReactionService);
-  showComments = signal(false);
 
-  updateCommentCount(count :number){
-    this.post.update(p => ({
-      ...p,
-      commentsCount : count
-    }))
-  }
+  reactionService = inject(ReactionService);
+  commentService = inject(CommentService);
+
+  showComments = signal(false);
 
   toogleComments(){
     this.showComments.update((showComs) => !showComs);
+    this.refreshCount();
+  }
+
+  refreshCount() {
+    this.commentService.getCommentsCount(this.post().id).subscribe({
+      next: (count) => this.post.update(p => ({
+      ...p,
+      commentsCount : count
+    })),
+      error: (err) => console.error(err),
+    });
   }
 
   react(){
