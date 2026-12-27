@@ -1,11 +1,12 @@
-import { Component, inject, input, model } from '@angular/core';
+import { Component, inject, input, model, signal } from '@angular/core';
 import { Post } from '../../../service/post';
 import { DatePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { ReactionService } from '../../../service/reaction';
+import { Feed } from '../../comments/feed/feed';
 
 @Component({
-  imports: [DatePipe, MatIcon],
+  imports: [DatePipe, MatIcon, Feed],
   selector: 'app-post-card',
   styleUrl: './post-card.css',
   templateUrl: './post-card.html',
@@ -13,6 +14,18 @@ import { ReactionService } from '../../../service/reaction';
 export class PostCard {
   post = model.required<Post>();
   reactionService = inject(ReactionService);
+  showComments = signal(false);
+
+  updateCommentCount(count :number){
+    this.post.update(p => ({
+      ...p,
+      commentsCount : count
+    }))
+  }
+
+  toogleComments(){
+    this.showComments.update((showComs) => !showComs);
+  }
 
   react(){
     const req = this.post().liked ? 

@@ -97,3 +97,7 @@
 .like.liked {
   color: #b23a48;
 }
+
+.like.liked mat-icon {
+  font-variation-settings: 'FILL' 1;
+}

@@ -29,10 +29,15 @@
       <span>{{ post().reactionsCount }}</span>
     </button>
     <button type="button" class="action"
-      [attr.aria-label]="'Comment, ' + post().commentsCount + ' comments'"
-      (click)="react()">
+      [attr.aria-label]="'Comment, ' + post().commentsCount + ' comments'" 
+      (click)="toogleComments()">
       <mat-icon>chat_bubble_outline</mat-icon>
       <span>{{ post().commentsCount }}</span>
     </button>
   </footer>
 </article>
+
+@if (showComments()) {
+  <app-feed [post]="post()"
+  (closed)="toogleComments()"/>
+}

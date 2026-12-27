@@ -1,3 +1,30 @@
-<div>
+<div class="backdrop" (click)="closed.emit()"></div>
+
+<section class="comments" role="dialog" aria-modal="true" aria-label="Comments"
+  (keydown.escape)="closed.emit()">
+  <div class="top">
+  <button type="button" class="icon-btn close-btn" (click)="closed.emit()" aria-label="Close comments">
+    <mat-icon aria-hidden="true">cancel</mat-icon>
+  </button>
+
+  <form class="card composer" (submit)="$event.preventDefault(); addComment(field)">
+    <input #field type="text" class="composer-input" autocomplete="off"
+      aria-label="Your comment" placeholder="Write a comment">
+
+    <button type="submit" class="send">Send</button>
+  </form>
+  </div>
+
+  <div class="list">
+    @for (comment of comments(); track comment.id) {
+      <app-comment-card [comment]="comment"/>
+    } @empty {
+      <p class="empty">No comments yet.</p>
+    }
+  </div>
     
-</div>
+  @if (hasMore() && comments().length > 0) {
+    <button type="button" class="load-more" (click)="loadComments()">load More</button>
+  }
+
+</section>

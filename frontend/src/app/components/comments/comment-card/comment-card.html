@@ -1,1 +1,15 @@
-<p>comment-card works!</p>
+<article class="comment">
+  <img class="avatar" alt=""
+    [src]="comment().owner.avatarUrl ? '/uploads/' + comment().owner.avatarUrl : '/defaultpfp.avif'"
+    (error)="$any($event.target).src = '/defaultpfp.avif'">
+
+  <div class="body">
+    <header class="meta">
+      <h3 class="author">{{ comment().owner.username }}</h3>
+      <time class="date" [attr.datetime]="comment().createdAt">
+        {{ comment().createdAt | date: 'medium' }}
+      </time>
+    </header>
+    <p class="content">{{ comment().content }}</p>
+  </div>
+</article>

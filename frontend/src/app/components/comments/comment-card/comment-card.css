@@ -1,0 +1,55 @@
+:host {
+  display: block;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #49372b;
+}
+
+.comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e4d5c2;
+  border-radius: 18px;
+  background: #faf6ed;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e4d5c2;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+}
+
+.author {
+  margin: 0;
+  color: #79502f;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.date {
+  color: #755f4d;
+  font-size: 0.8rem;
+}
+
+.content {
+  margin: 0.35rem 0 0;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
