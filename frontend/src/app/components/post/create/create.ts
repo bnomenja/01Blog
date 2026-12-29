@@ -1,4 +1,4 @@
-import { Component, inject,output, signal } from '@angular/core';
+import { Component, inject, input, output, signal, OnInit, OnDestroy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Post, PostService } from '../../../service/post';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
@@ -11,7 +11,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './create.css',
   templateUrl: './create.html',
 })
-export class Create {
+export class Create{
   private postService = inject(PostService);
   private router = inject(Router);
 
@@ -19,11 +19,26 @@ export class Create {
   media : File | null = null;
   message = signal('');
 
+  post = input<Post>();
+  removeMedia = false;
+
   postCreated = output<Post>();
+  postUpdated = output<Post>();
   canceled = output<void>();
   
   preview = signal<string|null>(null);
   isvideo = signal(false)
+
+  ngOnInit() {
+    const post = this.post();
+    if (!post) return;
+
+    this.description.set(post.description);
+    if (post.mediaUrl) {
+      this.preview.set('uploads/' + post.mediaUrl);
+      this.isvideo.set(post.mediaKind === 'VIDEO');
+    }
+  }
 
   onDescriptionChange(event: Event){
     const textarea = event.target as HTMLTextAreaElement;
@@ -39,6 +54,7 @@ export class Create {
     this.revokPreview();
 
     this.media = file;
+    this.removeMedia = false;
     this.isvideo.set(file.type.startsWith('video/'));
     this.preview.set(URL.createObjectURL(file));
   }
@@ -48,6 +64,7 @@ export class Create {
     this.preview.set(null);
     this.isvideo.set(false);
     this.media = null;
+    this.removeMedia = true;
   }
 
   revokPreview(){
@@ -57,7 +74,7 @@ export class Create {
 
   onSubmit(){
     const trimedDescprition = this.description().trim();
-    if (trimedDescprition.length < 10 || trimedDescprition.length >500){
+    if (trimedDescprition.length < 3 || trimedDescprition.length >500){
       this.message.set('descrpition is mandatory');
       return;
     }
@@ -69,8 +86,21 @@ export class Create {
       data.append('media', this.media);
     }
 
-    this.postService.publish(data).subscribe({
+    const current = this.post();
+    if (current && this.removeMedia) {
+      data.append('removeMedia', 'true');
+    }
+
+    const request = current
+      ? this.postService.update(current.id, data)
+      : this.postService.publish(data);
+
+    request.subscribe({
       next: (post) => {
+        if (current) {
+          this.postUpdated.emit(post);
+          return;
+        }
         this.postCreated.emit(post);
         this.description.set('');
         this.message.set('');
@@ -80,7 +110,9 @@ export class Create {
       error: (err : HttpErrorResponse) => {
         if(err.status === HttpStatusCode.Unauthorized){
           this.router.navigate(["/login"]);
+          return;
         }
+        this.message.set('Something went wrong. Please try again.');
       }
     })
   }

@@ -1,14 +1,35 @@
+@if (editing()) {
+  <app-create [post]="post()"
+    (postUpdated)="onUpdated($event)"
+    (canceled)="editing.set(false)" />
+}
+
 <article class="card post">
   <header class="post-header">
     <img alt="" class="avatar"
       [src]="post().owner.avatarUrl ? 'uploads/' + post().owner.avatarUrl : 'defaultpfp.avif'"
       (error)="$any($event.target).src = '/defaultpfp.avif'">
+    
     <div>
       <h2 class="post-author">{{ post().owner.username }}</h2>
       <time class="post-date" [attr.datetime]="post().createdAt">
         {{ post().createdAt | date: 'mediumDate' }}
       </time>
     </div>
+
+    @if (currentUser()?.id === post().owner.id){
+      <div class="post-buttons">
+        <button type="button" class="action" (click)="this.editing.set(true)">
+          <mat-icon>edit</mat-icon>
+          <span>Modify</span>
+        </button>
+        <button type="button" class="action delete" (click)="removePost()">
+          <mat-icon>delete</mat-icon>
+          <span>Delete</span>
+        </button>
+      </div>
+    }
+
   </header>
 
   <p>{{ post().description }}</p>

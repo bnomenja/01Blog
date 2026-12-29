@@ -1,0 +1,20 @@
+<article class="notification" [class.unread]="!notification().isread">
+  <a class="notification-link" [routerLink]="['/profile', notification().origin.username]">
+    <img alt="" class="avatar"
+      [src]="notification().origin.avatarUrl ? '/uploads/' + notification().origin.avatarUrl : '/defaultpfp.avif'"
+      (error)="$any($event.target).src = '/defaultpfp.avif'">
+    <span class="content">
+      <span class="message">
+        <strong>{{ notification().origin.username }}</strong> published a new post
+      </span>
+      <time [attr.datetime]="notification().createdAt">
+        {{ notification().createdAt | date: 'medium' }}
+      </time>
+    </span>
+  </a>
+
+  <button type="button" class="toggle" (click)="toggled.emit(notification())">
+    <mat-icon aria-hidden="true">{{ notification().isread ? 'mark_email_unread' : 'done' }}</mat-icon>
+    <span>{{ notification().isread ? 'Mark as unread' : 'Mark as read' }}</span>
+  </button>
+</article>

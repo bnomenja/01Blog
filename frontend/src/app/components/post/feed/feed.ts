@@ -22,8 +22,28 @@ export class Feed {
   showCreate = signal(false);
   hasMore = signal(true);
 
-
   posts = signal<Post[]>([]);
+
+  syncPost(changed: Post) {
+    this.posts.update(all => all.map(p => p.id === changed.id ? changed : p));
+  }
+
+  replacePost(updated: Post) {
+    this.posts.update(
+      allPosts => allPosts.map(
+        p => p.id === updated.id ?
+         {...updated,
+          liked : p.liked,
+          reactionsCount: p.reactionsCount,
+          commentsCount : p.commentsCount,
+        }
+          : p
+    ));
+  }
+
+  removePost(removed: Post){
+    this.posts.update(allPosts => allPosts.filter((p) => p.id !== removed.id));
+  }
 
   addPost(post: Post){
     this.posts.update((allPosts)=> [post, ...allPosts]);
@@ -54,7 +74,6 @@ export class Feed {
     this.hasMore.set(true);
     this.loadPost();
   }
-
 
   ngOnInit(){
     this.loadPost();

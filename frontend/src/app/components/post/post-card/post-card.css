@@ -42,6 +42,16 @@
   font-size: 0.85rem;
 }
 
+.post-buttons {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.action.delete {
+  color: #b23a48;
+}
+
 .post p {
   margin: 0;
   line-height: 1.6;

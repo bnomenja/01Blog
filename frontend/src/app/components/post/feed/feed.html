@@ -19,7 +19,10 @@
 
   <section class="posts">
     @for (post of posts(); track post.id){
-        <app-post-card [post]="post"/>
+        <app-post-card [post]="post"
+          (postChange)="syncPost($event)"
+          (postUpdated)="replacePost($event)"
+          (postRemoved)="removePost($event)"/>
     }@empty {
         <p class="empty">No posts yet.</p>
     }

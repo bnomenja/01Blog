@@ -1,0 +1,21 @@
+<app-navbar />
+
+<main class="notifications">
+      <div class="heading">
+        <button type="button" class="load-more" (click)="refresh()">
+            <mat-icon aria-hidden="true">refresh</mat-icon>
+        </button>
+      </div>
+
+  @for (notification of notifications(); track notification.id) {
+    <app-notification-card [notification]="notification" (toggled)="toggleRead($event)" />
+  } @empty {
+      <p class="empty">No notifications yet.</p>
+  }
+
+  @if (hasMore() && notifications().length) {
+    <button type="button" class="load-more" (click)="loadNotif()">
+      Load more
+    </button>
+  }
+</main>

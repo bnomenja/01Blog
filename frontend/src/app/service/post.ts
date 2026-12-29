@@ -34,5 +34,13 @@ export class PostService {
 
         return this.http.get<Post[]>("/api/post", {params});
     }
+
+    update(postId: number, data: FormData) {
+      return this.http.put<Post>(`api/post/${postId}`, data);
+    }
+
+    delete(postId: number) {
+      return this.http.delete<Post>(`api/post/${postId}`);
+    }
     
 }
